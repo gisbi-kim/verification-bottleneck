@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년, 연구의 병목은 검증으로 이동한다 | Giseop Kim</title>
+<meta name="author" content="Giseop Kim">
+<meta name="description" content="AI로 논문과 코드가 쏟아지는 시대, SLAM을 실제 로봇에서 검증하는 능력이 왜 연구자의 경쟁력이 될까?">
+<link rel="canonical" href="https://gisbi-kim.github.io/verification-bottleneck/">
+<style>
+:root{color-scheme:light dark;--ink:#202124;--muted:#606a79;--line:#dfe4ea;--blue:#2059bd;--paper:white;--soft:#f4f7fb}
+@media(prefers-color-scheme:dark){:root{--ink:#edf0f6;--muted:#adb7c7;--line:#394150;--blue:#91bbff;--paper:#15191f;--soft:#202731}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.9 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+nav,footer{display:flex;align-items:center;gap:22px;max-width:1040px;margin:auto;padding:21px 5%;font-size:15px}
+nav a:first-child{margin-right:auto;color:var(--ink);font-weight:750;font-size:18px}
+header{text-align:center;border-block:1px solid var(--line);padding:clamp(46px,8vw,90px) 5% 46px}
+h1,h2{letter-spacing:-.045em;line-height:1.36;text-wrap:balance}
+h1{font-size:clamp(29px,5vw,54px);margin:0 auto 16px}
+header p{margin:0 0 25px;color:var(--blue);font-size:1.08em;line-height:1.5;text-wrap:balance}
+small,footer{color:var(--muted);font-size:14px}
+main{width:min(90%,760px);margin:52px auto 80px}
+h2{margin:3em 0 1em;font-size:1.65em}
+p{margin:1.35em 0}
+blockquote{margin:2em 0;border-left:3px solid var(--blue);padding:0 0 0 1.2em;font-size:1.13em;font-weight:650;line-height:1.7}
+ul{padding-left:1.35em}li{margin:.4em 0}li::marker{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:.91em;line-height:1.55;margin:2em 0}
+td,th{text-align:left;padding:.8em;border-bottom:1px solid var(--line)}
+thead{background:var(--soft);color:var(--blue)}th:first-child{width:29%}
+footer{border-top:1px solid var(--line);justify-content:space-between}
+@media(max-width:560px){body{font-size:16px}td,th{padding:.65em .35em}th:first-child{width:32%}nav{gap:14px}}
+</style>
+</head>
+<body>
+<nav><a href="https://gisbi-kim.github.io/">Giseop Kim</a><a href="https://gisbi-kim.github.io/essays/">Essays</a><a href="https://team-aprl.github.io/research.html">APRL</a></nav>
+<header>
+<h1>2027년, 연구의 병목은<br>검증으로 이동한다</h1>
+<p lang="en">The Bottleneck Is Shifting from Generation to Verification</p>
+<small>김기섭 · <time datetime="2026-12-14">2026년 12월 14일</time> · AI와 함께 쓴 글</small>
+</header>
+<main>
+<p>요즘은 논문을 읽다 보면 도대체 무엇이 새로운 것인지 모르겠다는 생각이 종종 든다.</p>
+<p>분명 새로운 방법론이고, 기존 방법보다 성능도 좋고, 논문의 구성도 훌륭하다. 그런데 비슷한 문제를 다루는 비슷한 수준의 논문들이 너무나 빠르게 쏟아지고 있다.</p>
+<p>사실 그럴 만도 하다.</p>
+<p>이제 적당히 괜찮은 아이디어가 하나 있으면 관련 연구 조사부터 수식 전개, 코드 구현, 실험 설계, 결과 분석, 논문 작성까지 상당 부분을 AI의 도움으로 수행할 수 있다. 심지어 그 아이디어를 발굴하고 구체화하는 과정에서도 AI의 도움을 받는다.</p>
+<p>과거에는 대학원생 한 명이 수개월에 걸쳐 수행하던 일들을 이제는 훨씬 짧은 시간 안에 시도해 볼 수 있다.</p>
+<p>그렇다면 앞으로 연구자의 경쟁력은 어디에서 나올까?</p>
+<p>나는 2027년부터 <strong>검증(Verification)이라는 행위의 가치가 상당히 높아질 것</strong>이라고 생각한다.</p>
+<h2>1. 생성이 쉬워질수록 검증은 비싸진다</h2>
+<p>어떤 시스템의 특정 과정이 획기적으로 빨라지면, 전체 시스템의 병목은 자연스럽게 다른 곳으로 이동한다. 연구도 마찬가지다.</p>
+<p>과거에는 아이디어를 구현하는 것 자체가 상당한 진입장벽이었다. 복잡한 수식을 이해하고, 이를 코드로 옮기고, 각종 라이브러리와 씨름하며 동작하는 시스템을 만드는 데 많은 시간이 필요했다.</p>
+<p>이러한 과정들이 빠르게 자동화되고 있다.</p>
+<p>문제는 새로운 방법론을 열 개 만들어 내는 데 걸리는 시간이 10분의 1로 줄었다고 해서, 그 열 개의 방법론이 정말 유효한지 확인하는 시간까지 10분의 1로 줄어드는 것은 아니라는 점이다.</p>
+<p>오히려 검증해야 할 대상의 수가 폭발적으로 증가한다.</p>
+<p><strong>생성 능력의 발전 속도와 검증 능력의 발전 속도 사이에 격차가 생기는 것이다.</strong> 그리고 나는 이 격차에서 새로운 연구 기회가 생길 것으로 본다.</p>
+<h2>2. 그래서, 실제로 얼마나 좋은가?</h2>
+<p>내 연구 분야인 SLAM을 예로 들어 보자. 로봇이 자신의 위치를 추정하면서 주변의 지도를 만드는 기술이다.</p>
+<p>어떤 새로운 SLAM 알고리즘이 제안되었다고 하자. 기존 방법보다 위치 추정 정확도가 10% 향상되었으며, 지도 품질도 개선되었다.</p>
+<p>좋은 결과다.</p>
+<p>그런데 이 알고리즘을 실제 로봇에 탑재하려는 사람에게는 훨씬 많은 질문이 남아 있다.</p>
+<ul>
+<li>실제로 몇 Hz로 동작하는가?</li>
+<li>입력이 들어온 시점부터 결과가 나오기까지 얼마나 걸리는가?</li>
+<li>GPU 메모리는 얼마나 필요한가?</li>
+<li>1km를 주행하면 지도 용량은 얼마나 증가하는가?</li>
+<li>8시간 동안 연속으로 동작시켜도 괜찮은가?</li>
+<li>배터리 소모량은 얼마나 증가하는가?</li>
+<li>데스크톱 GPU에서 얻은 성능이 임베디드 보드에서도 유지되는가?</li>
+</ul>
+<p>논문에서 흔히 이야기하는 <em>Computational Efficiency</em>라는 표현 하나에도 사실 굉장히 많은 차원이 존재한다.</p>
+<table aria-label="실기기에서 측정할 효율과 안정성 지표">
+<thead><tr><th>평가 항목</th><th>구체적인 측정 지표</th></tr></thead>
+<tbody>
+<tr><th scope="row">처리 속도</th><td>FPS, Throughput</td></tr>
+<tr><th scope="row">실시간성</th><td>End-to-end Latency, P99 Latency, Jitter</td></tr>
+<tr><th scope="row">메모리 효율</th><td>Peak RAM, Peak VRAM</td></tr>
+<tr><th scope="row">저장 효율</th><td>Map Size, Storage per km</td></tr>
+<tr><th scope="row">연산 효율</th><td>FLOPs, CPU/GPU Utilization</td></tr>
+<tr><th scope="row">전력 효율</th><td>Power Consumption, Energy per Frame</td></tr>
+<tr><th scope="row">장시간 운용</th><td>Memory Growth, Performance Degradation</td></tr>
+<tr><th scope="row">열 안정성</th><td>Temperature, Thermal Throttling</td></tr>
+<tr><th scope="row">시스템 안정성</th><td>Failure Rate, Recovery Time</td></tr>
+<tr><th scope="row">하드웨어 확장성</th><td>플랫폼별 성능 및 자원 사용량</td></tr>
+</tbody></table>
+<p>여기에 정확도와 강건성까지 함께 고려해야 한다.</p>
+<p>가령 정확도는 5% 향상되었지만 소비전력이 세 배가 되고, 메모리 사용량이 다섯 배가 되었다면 어떨까?</p>
+<p>반대로 정확도는 기존 방법보다 2% 낮지만, 소비전력이 80% 감소하고 수백 달러짜리 임베디드 보드에서도 안정적으로 동작한다면?</p>
+<p>어느 쪽이 더 좋은 연구일까?</p>
+<p>이 질문에 답하기 위해서는 우리가 지금까지 논문에서 보여 주었던 것보다 훨씬 풍부한 실험적 근거가 필요하다.</p>
+<h2>3. 실기기라는 물리적 제약</h2>
+<p>로보틱스 연구가 흥미로운 이유가 여기에 있다.</p>
+<blockquote>AI는 하루에도 수십 가지의 알고리즘을 구현할 수 있다. 하지만 어떤 알고리즘이 실제 로봇에서 24시간 동안 안정적으로 동작하는지 확인하려면, 여전히 24시간이 필요하다.</blockquote>
+<p>발열이 누적되면서 나타나는 성능 저하, 장시간 운용 중 발생하는 메모리 누수, 특정 센서와의 동기화 문제, 전력 제한에 따른 연산 성능의 변화, 예상하지 못한 환경에서의 실패 등은 실제 시스템을 운용하는 과정에서 비로소 드러나는 경우가 많다.</p>
+<p>물론 시뮬레이션과 테스트 자동화 기술 역시 빠르게 발전할 것이다. 여러 대의 장비를 활용해 실험을 병렬화할 수도 있다.</p>
+<p>그럼에도 물리적 세계에서 얻어야 하는 증거에는 비용이 따른다. 장비가 필요하고, 공간이 필요하고, 시간이 필요하며, 무엇보다 제대로 측정할 줄 아는 사람이 필요하다.</p>
+<p><strong>디지털 세계에서 알고리즘을 생성하는 비용은 급격히 낮아지고 있지만, 물리적 세계에서 그 가치를 증명하는 비용은 상대적으로 천천히 낮아지고 있다.</strong></p>
+<p>이러한 비대칭성이 앞으로 로보틱스 연구에서 상당히 중요해질 것이라고 생각한다.</p>
+<h2>4. 검증을 잘한다는 것</h2>
+<p>공개된 코드를 다운로드해서 벤치마크를 한 번 더 돌려 보는 것만으로는 알 수 없는 것들이 있다.</p>
+<p>예를 들어 두 알고리즘의 연산 효율을 비교한다고 하자.</p>
+<p>한쪽은 고도로 최적화된 C++와 CUDA로 구현되어 있고, 다른 한쪽은 연구용 Python 코드로 구현되어 있다. 이 상태에서 실행 시간을 비교하면 우리는 알고리즘의 우수성을 평가하고 있는 것일까, 구현자의 최적화 능력을 평가하고 있는 것일까?</p>
+<p>또한 어떤 방법이 빠른 이유가 정말 효율적인 연산 구조 때문인지, 입력 데이터를 더 많이 버리고 있기 때문인지, 아니면 백그라운드에서 수행되는 연산이 측정에서 누락되었기 때문인지도 구분해야 한다.</p>
+<p>결국 좋은 검증을 위해서는 다음과 같은 능력이 필요하다.</p>
+<ul>
+<li>무엇을 측정해야 하는지 정의하는 능력</li>
+<li>공정한 비교 조건을 설계하는 능력</li>
+<li>알고리즘과 구현상의 차이를 분리하는 능력</li>
+<li>하드웨어와 소프트웨어를 함께 이해하는 능력</li>
+<li>실패 사례를 발견하고 그 원인을 규명하는 능력</li>
+<li>다른 연구자도 동일한 결론에 도달할 수 있도록 실험을 재현 가능하게 만드는 능력</li>
+</ul>
+<p>이 정도가 되면 검증 자체가 하나의 독립적인 연구 주제가 된다. 때로는 새로운 알고리즘 하나를 제안하는 것보다 훨씬 어려운 연구가 될 수도 있다.</p>
+<h2>5. 연구실의 경쟁력도 달라질 것이다</h2>
+<p>앞으로는 연구실이 보유한 자산의 가치도 조금씩 달라질 것으로 예상한다.</p>
+<p>누구나 최신 논문을 읽고, 복잡한 알고리즘을 구현하고, 새로운 방법론을 제안할 수 있는 시대가 가까워지고 있다. 그런 환경에서 다음과 같은 자산을 보유한 연구실을 생각해 보자.</p>
+<ul>
+<li>다양한 종류의 실제 로봇과 임베디드 컴퓨팅 플랫폼</li>
+<li>장기간 축적된 실제 환경 데이터</li>
+<li>전력, 메모리, 지연시간 등을 정밀하게 측정할 수 있는 실험 환경</li>
+<li>수십 가지 알고리즘을 동일한 조건에서 비교할 수 있는 자동화된 평가 시스템</li>
+<li>수년간 축적된 실패 사례와 디버깅 경험</li>
+<li>실험 결과의 신뢰성을 판단할 수 있는 연구자</li>
+</ul>
+<p>이러한 자산은 최신 AI 모델을 구독한다고 해서 하루아침에 확보할 수 있는 것들이 아니다.</p>
+<p>특히 실험 인프라는 시간이 지날수록 그 가치가 누적된다는 특징이 있다.</p>
+<p>오늘 구축한 평가 시스템은 내일 발표되는 새로운 방법론에도 적용할 수 있다. 새로운 알고리즘이 많이 나올수록 잘 구축된 평가 시스템의 활용 가치는 오히려 높아진다.</p>
+<p>어쩌면 앞으로는 새로운 알고리즘을 가장 빠르게 만들어 내는 연구실만큼이나, <strong>새로운 알고리즘이 발표되었을 때 그것이 실제로 얼마나 유용한지 가장 빠르고 정확하게 판단할 수 있는 연구실</strong>이 높은 경쟁력을 갖게 될 것이다.</p>
+<h2>6. 2027년, 검증의 수요가 증가할 것이다</h2>
+<p>나는 앞으로 다음과 같은 질문에 답해 줄 수 있는 연구에 대한 수요가 크게 증가할 것으로 예상한다.</p>
+<blockquote>
+<p>최근 발표된 수십 개의 방법론 중 실제로 유효한 기술적 진보는 무엇인가?</p>
+<p>어떤 조건에서 어떤 방법을 사용하는 것이 가장 합리적인가?</p>
+<p>제한된 전력과 메모리 환경에서도 그 성능이 유지되는가?</p>
+<p>논문에서 주장하는 성능 향상이 실제 시스템에서도 재현되는가?</p>
+<p>그래서 우리는 내일 출시할 제품에 어떤 기술을 적용해야 하는가?</p>
+</blockquote>
+<p>논문이 많아질수록 이러한 질문에 답하기는 더욱 어려워진다. 기업 입장에서도 매일 발표되는 새로운 방법론을 모두 직접 구현하고 검증하는 것은 상당한 부담이다.</p>
+<p>신뢰할 수 있는 독립적인 평가, 체계적인 비교 연구, 실기기 기반의 벤치마크, 그리고 이를 지속적으로 수행할 수 있는 연구 그룹의 가치가 높아질 이유다.</p>
+<p>물론 검증의 상당 부분 역시 AI에 의해 자동화될 것이다. 오히려 그렇기 때문에 지금부터 검증을 자동화하고 대규모로 수행할 수 있는 인프라를 구축하는 것이 중요하다고 생각한다.</p>
+<p>AI가 연구자의 생산성을 열 배 높여 준다면, 그 생산성을 활용해 열 배 많은 논문을 작성하는 것 외에도 다른 선택지가 있다.</p>
+<blockquote>하나의 연구를 열 배 더 깊이 검증하는 것이다.</blockquote>
+<p>좋은 아이디어를 떠올리는 능력은 앞으로도 중요할 것이다.</p>
+<p>다만 좋은 아이디어처럼 보이는 것들이 무한히 공급되는 시대에는, 그중 무엇이 정말 좋은 아이디어인지 판별하는 능력이 더욱 귀해질 것이다.</p>
+<p>새로운 방법을 제안하는 사람은 점점 많아질 것이다.</p>
+<p>그 방법이 정말 새롭고, 정말 우수하며, 실제로 쓸 만하다는 것을 증명할 수 있는 사람은 얼마나 빠르게 늘어날까?</p>
+<p>2027년에는 이 질문에 조금 더 주목해 보고 싶다.</p>
+<p lang="en"><strong>As generation becomes abundant, verification becomes scarce.</strong></p>
+</main>
+<footer><a href="https://gisbi-kim.github.io/essays/">← Essays</a> © 2026 Giseop Kim</footer>
+</body>
+</html>
